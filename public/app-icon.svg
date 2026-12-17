@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Orbite</title>
+  <desc id="desc">A blue planet with a tilted orbital ring and a small pink moon, on a deep night tile.</desc>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16233F"/>
+      <stop offset="0.6" stop-color="#0B1226"/>
+      <stop offset="1" stop-color="#05080F"/>
+    </linearGradient>
+    <radialGradient id="planet" cx="0.36" cy="0.32" r="0.85">
+      <stop offset="0" stop-color="#8FC7FF"/>
+      <stop offset="0.45" stop-color="#1F8BF3"/>
+      <stop offset="1" stop-color="#0B4E9E"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7DD3FC"/>
+      <stop offset="0.55" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#818CF8"/>
+    </linearGradient>
+    <clipPath id="tile-clip"><rect width="1024" height="1024" rx="224"/></clipPath>
+    <clipPath id="front-half"><rect x="0" y="512" width="1024" height="512"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile-clip)">
+    <rect width="1024" height="1024" fill="url(#tile)"/>
+    <circle cx="196" cy="208" r="7" fill="#FFFFFF" opacity="0.85"/>
+    <circle cx="852" cy="300" r="5" fill="#FFFFFF" opacity="0.6"/>
+    <circle cx="764" cy="150" r="4" fill="#FFFFFF" opacity="0.5"/>
+    <circle cx="250" cy="812" r="5" fill="#FFFFFF" opacity="0.55"/>
+    <g transform="rotate(-16 512 512)">
+      <ellipse cx="512" cy="512" rx="392" ry="118" fill="none" stroke="url(#ring)" stroke-width="34" opacity="0.9"/>
+    </g>
+    <circle cx="512" cy="512" r="252" fill="url(#planet)"/>
+    <ellipse cx="428" cy="424" rx="118" ry="64" fill="#FFFFFF" opacity="0.22"/>
+    <g clip-path="url(#front-half)">
+      <g transform="rotate(-16 512 512)">
+        <ellipse cx="512" cy="512" rx="392" ry="118" fill="none" stroke="url(#ring)" stroke-width="34"/>
+        <ellipse cx="512" cy="512" rx="392" ry="118" fill="none" stroke="#FFFFFF" stroke-width="8" opacity="0.35"/>
+      </g>
+    </g>
+    <circle cx="836" cy="404" r="34" fill="#EC4899"/>
+    <circle cx="824" cy="392" r="11" fill="#FFFFFF" opacity="0.55"/>
+  </g>
+</svg>

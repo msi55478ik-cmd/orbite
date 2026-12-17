@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#121212" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Orbite" />
+    <link rel="icon" type="image/svg+xml" href="/app-icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>Orbite</title>
+    <style>
+      /* Static splash: React replaces #root's children on mount, so until
+         then the page is not blank white (a hard cut leaves ~6 s of it in
+         dev, ~2 s in a production build). Colours match the skins' app
+         ground, light and dark by OS preference; no script, no network. */
+      #omb-splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #f5f1eb; color: #1a1a1a; font-family: system-ui, sans-serif; }
+      #omb-splash .omb-splash-mark { font-size: 22px; font-weight: 600; letter-spacing: .02em; }
+      #omb-splash .omb-splash-spin { width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(128, 128, 128, .35); border-top-color: currentColor; animation: omb-spin 1s linear infinite; }
+      @keyframes omb-spin { to { transform: rotate(360deg); } }
+      @media (prefers-color-scheme: dark) { #omb-splash { background: #121212; color: #f5f1eb; } }
+      @media (prefers-reduced-motion: reduce) { #omb-splash .omb-splash-spin { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="omb-splash" aria-hidden="true">
+        <div class="omb-splash-mark">Orbite</div>
+        <div class="omb-splash-spin"></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

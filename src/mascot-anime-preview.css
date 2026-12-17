@@ -1,0 +1,131 @@
+[data-skin="daylight"] {
+  --color-app: #fcfcfc;
+  --color-card: #efefef;
+  --color-hairline: #1c1c1c3d;
+  --color-ink: #1c1c1c;
+  --color-ink-secondary: #1c1c1cad;
+  --color-focus: #0b6dd3;
+}
+
+[data-skin="midnight"] {
+  --color-app: #121212;
+  --color-card: #1f1f1f;
+  --color-hairline: #383838;
+  --color-ink: #f5f5f5;
+  --color-ink-secondary: #f5f5f5a8;
+  --color-focus: #459ffe;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-app);
+  color: var(--color-ink);
+  font-family: "Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+
+.preview {
+  min-height: 100vh;
+  padding: 14px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.preview h1 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.preview .sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-ink-secondary);
+}
+
+.grid-etat {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.cell {
+  background: var(--color-card);
+  border: 1px solid var(--color-hairline);
+  border-radius: 16px;
+  padding: 8px 6px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.cell .name {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.cell .hex {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--color-ink-secondary);
+}
+
+.cell .meta {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--color-ink-secondary);
+  text-align: center;
+}
+
+.ensemble {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ensemble-row {
+  display: grid;
+  grid-template-columns: 54px repeat(5, 1fr);
+  align-items: end;
+  gap: 2px;
+}
+
+.ensemble-row.head {
+  align-items: center;
+}
+
+.ensemble-row .row-name {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  padding-bottom: 8px;
+}
+
+.ensemble-row .col-name {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--color-ink-secondary);
+  text-align: center;
+}
+
+.ensemble-cell {
+  display: flex;
+  justify-content: center;
+}
+
+.preview footer {
+  margin-top: auto;
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--color-ink-secondary);
+  text-align: center;
+}

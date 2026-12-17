@@ -1,0 +1,125 @@
+<svg class="etat-idle" xmlns="http://www.w3.org/2000/svg" viewBox="-15 -63 258.541 306.541" width="512" height="607">
+  <title>Jules — mascotte Orbite en couches (V37)</title>
+  <desc>Corps blob et visage extraits du code MausBot (mascot-bodies.ts, cursor-face-data.ts).
+  Couches nommées par partie : ombre-sol, corps, reflet, visage (oeil-gauche, oeil-droit,
+  variantes yeux-fermes/yeux-joyeux, bouche-neutre/sourire/ouverte/reflexion).
+  Chevauchement anti-détachement : le groupe visage est clippé au corps et posé par-dessus
+  avec une zone de recouvrement (zone-visage) qui dépasse les pièces du visage.</desc>
+  <style>
+  .variante { opacity: 0; }
+  .mascotte { transform-origin: 0 0; }
+  .ombre { transform-box: fill-box; transform-origin: center; }
+
+  /* ---- idle : respiration douce + clignement (3 s) ---- */
+  svg.etat-idle .mascotte, svg:not([class]) .mascotte { animation: respiration 3s ease-in-out infinite; }
+  svg.etat-idle #yeux-ouverts, svg:not([class]) #yeux-ouverts { opacity: 1; animation: clignement-ouverts 3s linear infinite; }
+  svg.etat-idle #yeux-fermes, svg:not([class]) #yeux-fermes { animation: clignement-fermes 3s linear infinite; }
+  svg.etat-idle #bouche-neutre, svg:not([class]) #bouche-neutre { opacity: 1; }
+  @keyframes respiration { 0%,100% { transform: scale(1,1); } 50% { transform: scale(0.995,1.02); } }
+  @keyframes clignement-ouverts { 0%,89% { opacity: 1; } 90%,94% { opacity: 0; } 95%,100% { opacity: 1; } }
+  @keyframes clignement-fermes { 0%,89% { opacity: 0; } 90%,94% { opacity: 1; } 95%,100% { opacity: 0; } }
+
+  /* ---- tap : squash + rebond (0,6 s, une fois) ---- */
+  svg.etat-tap .mascotte { animation: rebond 0.6s ease-in-out 1; }
+  svg.etat-tap .ombre { animation: ombre-rebond 0.6s ease-in-out 1; }
+  svg.etat-tap #yeux-joyeux, svg.etat-tap #bouche-sourire { opacity: 1; }
+  @keyframes rebond {
+    0% { transform: translateY(0) scale(1,1); }
+    17% { transform: translateY(0) scale(1.1,0.82); }
+    39% { transform: translateY(-14px) scale(0.94,1.12); }
+    61% { transform: translateY(0) scale(1.02,0.97); }
+    83% { transform: translateY(-3px) scale(1,1.02); }
+    100% { transform: translateY(0) scale(1,1); }
+  }
+  @keyframes ombre-rebond { 0%,100% { transform: scaleX(1); opacity: .16; } 17% { transform: scaleX(1.08); } 39% { transform: scaleX(.85); opacity: .11; } }
+
+  /* ---- celebrate : sauts (1 s, boucle) ---- */
+  svg.etat-celebrate .mascotte { animation: saut 1s ease-in-out infinite; }
+  svg.etat-celebrate .ombre { animation: ombre-saut 1s ease-in-out infinite; }
+  svg.etat-celebrate #yeux-joyeux { opacity: 1; }
+  svg.etat-celebrate #bouche-sourire { animation: sourire-ouverte 1s linear infinite; }
+  svg.etat-celebrate #bouche-ouverte { animation: ouverte-sourire 1s linear infinite; }
+  @keyframes saut {
+    0% { transform: translateY(0) scale(1,1) rotate(0deg); }
+    17% { transform: translateY(0) scale(1.08,0.85); }
+    37% { transform: translateY(-34px) scale(0.96,1.06) rotate(-2.9deg); }
+    57% { transform: translateY(0) scale(1.06,0.9); }
+    73% { transform: translateY(-17px) scale(1,1.02) rotate(2.3deg); }
+    90%,100% { transform: translateY(0) scale(1,1) rotate(0deg); }
+  }
+  @keyframes ombre-saut { 0%,57%,90%,100% { transform: scaleX(1); opacity: .16; } 37% { transform: scaleX(.68); opacity: .09; } 73% { transform: scaleX(.8); opacity: .12; } }
+  @keyframes sourire-ouverte { 0%,26% { opacity: 1; } 27%,50% { opacity: 0; } 51%,100% { opacity: 1; } }
+  @keyframes ouverte-sourire { 0%,26% { opacity: 0; } 27%,50% { opacity: 1; } 51%,100% { opacity: 0; } }
+
+  /* ---- think : balancement + bouche reflexion (4 s) ---- */
+  svg.etat-think .mascotte { animation: balancement 4s ease-in-out infinite; }
+  svg.etat-think #yeux-ouverts { opacity: 1; animation: clignement-ouverts 4s linear infinite; }
+  svg.etat-think #yeux-fermes { animation: clignement-fermes 4s linear infinite; }
+  svg.etat-think #bouche-reflexion { opacity: 1; }
+  @keyframes balancement { 0%,100% { transform: rotate(-2.3deg) scale(1,1); } 33% { transform: rotate(2.9deg); } 50% { transform: scale(1,1.012); } 67% { transform: rotate(-1.1deg); } }
+
+  /* ---- sleep : yeux fermes, respiration lente (5 s) ---- */
+  svg.etat-sleep .mascotte { animation: respiration-lente 5s ease-in-out infinite; }
+  svg.etat-sleep #yeux-fermes, svg.etat-sleep #bouche-neutre { opacity: 1; }
+  @keyframes respiration-lente { 0%,100% { transform: rotate(0.7deg) scale(1,1); } 50% { transform: rotate(-0.5deg) scale(0.997,1.016); } }
+
+  /* ---- accessibilité : mouvement réduit = pose idle figée ---- */
+  @media (prefers-reduced-motion: reduce) {
+    .mascotte, .ombre, .variante { animation: none !important; }
+    #yeux-ouverts, #bouche-neutre { opacity: 1 !important; }
+  }
+  </style>
+  <defs>
+    <linearGradient id="jules-grad" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9ACBFA"/>
+      <stop offset="55%" stop-color="#1F8BF3"/>
+      <stop offset="100%" stop-color="#12518D"/>
+    </linearGradient>
+    <clipPath id="jules-clip" transform="translate(-0.7217 2.9555) scale(1.134706)">
+      <path d="M198.91052 113.12915C198.30169 121.88191 196.37668 130.37605 193.1355 138.61157C189.89431 146.84709 185.49332 154.4026 179.93252 161.27809C174.37172 168.15358 167.99976 174.1053 160.81663 179.13325C153.6335 184.1612 145.98678 188.22176 137.87645 191.31491C129.76613 194.40806 121.42581 196.55178 112.85548 197.74609C104.28516 198.94039 95.66469 199.12755 86.99407 198.30758C78.32344 197.4876 69.86713 195.54477 61.62513 192.47909C53.38313 189.41341 45.74309 185.20915 38.70501 179.86633C31.66693 174.52351 25.60941 168.25632 20.53243 161.06476C15.45546 153.87319 11.54067 146.15559 8.78808 137.91195C6.03549 129.66831 4.37316 121.28874 3.80109 112.77325C3.22902 104.25775 3.5616 95.83136 4.79882 87.49409C6.03604 79.15682 8.08364 70.99969 10.94163 63.0227C13.79962 55.04571 17.53174 47.38891 22.13799 40.0523C26.74425 32.71568 32.30193 26.0276 38.81103 19.98806C45.32014 13.94852 52.65266 9.00619 60.80862 5.16109C68.96458 1.31599 77.53546 -1.10241 86.52128 -2.09412C95.50709 -3.08583 104.37427 -2.64309 113.12282 -0.76589C121.87137 1.11131 130.09712 4.12751 137.80007 8.28271C145.50302 12.43791 152.53652 17.35515 158.90058 23.03443C165.26463 28.7137 170.969 34.91856 176.01368 41.649C181.05836 48.37944 185.3953 55.56843 189.02451 63.21597C192.65372 70.86352 195.3609 78.90607 197.14605 87.34364C198.93119 95.78121 199.51935 104.37638 198.91052 113.12915Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- ombre au sol : couche d'animation (squash), absente du code statique -->
+  <ellipse id="ombre-sol" class="ombre" cx="114.0" cy="234.0" rx="64.0" ry="9.0" fill="#0B2A4A" opacity="0.16"/>
+
+  <g transform="translate(114.0 234.0)">
+    <g class="mascotte">
+      <g transform="translate(-114.0 -234.0)">
+  <!-- corps : silhouette blob du code, dégradé Avatar.tsx gradientFor(custom) -->
+  <g id="corps">
+    <g transform="translate(-0.7217 2.9555) scale(1.134706)"><path fill="url(#jules-grad)" d="M198.91052 113.12915C198.30169 121.88191 196.37668 130.37605 193.1355 138.61157C189.89431 146.84709 185.49332 154.4026 179.93252 161.27809C174.37172 168.15358 167.99976 174.1053 160.81663 179.13325C153.6335 184.1612 145.98678 188.22176 137.87645 191.31491C129.76613 194.40806 121.42581 196.55178 112.85548 197.74609C104.28516 198.94039 95.66469 199.12755 86.99407 198.30758C78.32344 197.4876 69.86713 195.54477 61.62513 192.47909C53.38313 189.41341 45.74309 185.20915 38.70501 179.86633C31.66693 174.52351 25.60941 168.25632 20.53243 161.06476C15.45546 153.87319 11.54067 146.15559 8.78808 137.91195C6.03549 129.66831 4.37316 121.28874 3.80109 112.77325C3.22902 104.25775 3.5616 95.83136 4.79882 87.49409C6.03604 79.15682 8.08364 70.99969 10.94163 63.0227C13.79962 55.04571 17.53174 47.38891 22.13799 40.0523C26.74425 32.71568 32.30193 26.0276 38.81103 19.98806C45.32014 13.94852 52.65266 9.00619 60.80862 5.16109C68.96458 1.31599 77.53546 -1.10241 86.52128 -2.09412C95.50709 -3.08583 104.37427 -2.64309 113.12282 -0.76589C121.87137 1.11131 130.09712 4.12751 137.80007 8.28271C145.50302 12.43791 152.53652 17.35515 158.90058 23.03443C165.26463 28.7137 170.969 34.91856 176.01368 41.649C181.05836 48.37944 185.3953 55.56843 189.02451 63.21597C192.65372 70.86352 195.3609 78.90607 197.14605 87.34364C198.93119 95.78121 199.51935 104.37638 198.91052 113.12915Z"/></g>
+  </g>
+
+  <!-- reflet : approximation du spéculaire du code (gradientTransform), clippé au corps -->
+  <g id="reflet" clip-path="url(#jules-clip)">
+    <ellipse cx="78.0" cy="54.0" rx="34.0" ry="18.0" fill="#FFFFFF" opacity="0.16" transform="rotate(-24 78.0 54.0)"/>
+  </g>
+
+  <!-- visage : ancre du corps blob, clippé au corps (chevauchement total) -->
+  <g id="visage" clip-path="url(#jules-clip)">
+    <g transform="translate(112.08 117.43) scale(1.216) translate(-120.0 -122.5)">
+      <!-- zone de recouvrement : dépasse yeux et bouche, empêche tout détachement visuel -->
+      <rect id="zone-visage" x="38" y="18" width="172" height="172" fill="none"/>
+    <g id="yeux-ouverts" class="variante">
+      <path id="yeux-ouverts-gauche" fill="#06263F" d="M89.20 106.51L91.55 106.72L93.82 107.34L95.95 108.36L97.81 109.81L99.31 111.62L100.52 113.65L101.57 115.76L102.60 117.89L103.62 120.02L104.63 122.15L105.63 124.29L106.60 126.44L107.55 128.60L108.47 130.78L109.36 132.96L110.21 135.16L110.83 137.44L110.94 139.79L110.48 142.10L109.43 144.21L107.88 145.98L105.94 147.31L103.74 148.15L101.40 148.46L99.06 148.24L96.82 147.52L94.77 146.35L93.01 144.77L91.62 142.87L90.53 140.78L89.61 138.61L88.71 136.42L87.78 134.25L86.84 132.09L85.87 129.93L84.89 127.79L83.89 125.65L82.87 123.52L81.77 121.43L80.71 119.32L79.87 117.12L79.56 114.79L79.94 112.46L80.99 110.36L82.59 108.63L84.60 107.42L86.85 106.72Z"/>
+      <path id="yeux-ouverts-droit" fill="#06263F" d="M135.45 97.61L137.56 98.12L139.54 99.01L141.36 100.18L143.04 101.56L144.55 103.12L145.87 104.84L147.04 106.67L148.10 108.56L149.11 110.49L150.10 112.42L151.07 114.37L152.00 116.33L152.89 118.31L153.76 120.30L154.58 122.31L155.37 124.33L156.11 126.37L156.81 128.43L157.31 130.54L157.47 132.71L157.24 134.86L156.42 136.86L154.79 138.25L152.67 138.61L150.55 138.18L148.60 137.22L146.87 135.91L145.37 134.35L144.12 132.58L143.09 130.66L142.24 128.67L141.47 126.64L140.71 124.60L139.91 122.58L139.09 120.57L138.23 118.58L137.33 116.60L136.41 114.63L135.45 112.68L134.46 110.75L133.43 108.84L132.37 106.94L131.38 105.01L130.70 102.95L130.60 100.79L131.46 98.83L133.29 97.72Z"/>
+    </g>
+    <g id="yeux-fermes" class="variante">
+      <path id="yeux-fermes-gauche" fill="#06263F" d="M68.76 106.40L71.35 106.71L73.94 107.01L76.54 107.32L79.13 107.64L81.72 107.98L84.30 108.33L86.89 108.70L89.47 109.07L92.05 109.46L94.63 109.86L97.21 110.28L99.79 110.70L102.36 111.14L104.93 111.59L107.51 111.99L110.07 112.51L112.41 113.63L114.17 115.54L115.10 117.96L114.99 120.55L113.89 122.90L111.99 124.67L109.58 125.63L106.98 125.65L104.42 125.17L101.85 124.71L99.27 124.26L96.70 123.83L94.12 123.40L91.54 123.00L88.96 122.60L86.38 122.21L83.80 121.84L81.21 121.47L78.62 121.13L76.04 120.79L73.44 120.48L70.85 120.18L68.26 119.88L65.66 119.57L63.20 118.76L61.41 116.90L60.67 114.42L60.92 111.83L62.00 109.46L63.80 107.60L66.16 106.52Z"/>
+      <path id="yeux-fermes-droit" fill="#06263F" d="M133.25 117.32L135.75 117.78L138.22 118.41L140.70 119.00L143.17 119.60L145.64 120.21L148.11 120.84L150.57 121.47L153.04 122.12L155.50 122.78L157.95 123.45L160.40 124.14L162.85 124.83L165.30 125.54L167.74 126.27L170.17 127.01L172.61 127.74L174.91 128.81L176.60 130.69L177.54 133.05L177.73 135.58L177.11 138.03L175.63 140.08L173.40 141.26L170.88 141.20L168.44 140.48L166.00 139.73L163.56 139.00L161.12 138.29L158.67 137.59L156.22 136.91L153.76 136.24L151.30 135.59L148.84 134.95L146.37 134.33L143.90 133.71L141.43 133.10L138.96 132.49L136.48 131.88L134.01 131.28L131.54 130.68L129.20 129.69L127.38 127.93L126.35 125.62L126.19 123.09L126.91 120.66L128.48 118.68L130.73 117.53Z"/>
+    </g>
+    <g id="yeux-joyeux" class="variante">
+      <path id="yeux-joyeux-gauche" fill="#06263F" d="M93.49 73.19L98.04 74.00L102.28 75.84L105.97 78.61L108.90 82.19L110.87 86.36L111.80 90.88L111.57 95.50L110.51 100.00L109.26 104.46L108.02 108.92L106.80 113.38L105.59 117.85L104.39 122.32L103.21 126.80L102.04 131.28L100.89 135.76L99.78 140.26L98.69 144.76L97.54 149.24L95.63 153.44L92.45 156.78L88.40 158.98L83.90 160.04L79.28 160.04L74.76 159.08L70.51 157.27L66.70 154.65L63.54 151.29L61.27 147.27L60.19 142.78L60.59 138.19L61.66 133.68L62.78 129.19L63.91 124.70L65.07 120.22L66.24 115.74L67.42 111.26L68.62 106.79L69.83 102.33L71.06 97.86L72.30 93.40L73.52 88.94L74.98 84.54L77.32 80.57L80.55 77.26L84.48 74.83L88.88 73.46Z"/>
+      <path id="yeux-joyeux-droit" fill="#06263F" d="M162.91 84.66L167.24 85.65L171.02 87.97L173.96 91.31L175.88 95.32L176.77 99.68L176.71 104.13L176.17 108.55L175.51 112.96L174.76 117.36L173.90 121.73L172.95 126.09L171.89 130.42L170.72 134.72L169.44 138.99L168.04 143.23L166.54 147.42L164.92 151.58L163.12 155.66L160.82 159.46L157.86 162.79L154.38 165.57L150.49 167.75L146.31 169.27L141.92 170.02L137.48 169.80L133.30 168.30L130.12 165.25L128.83 161.02L129.47 156.64L131.11 152.49L132.81 148.37L134.38 144.20L135.83 139.98L137.16 135.73L138.38 131.44L139.49 127.12L140.49 122.78L141.39 118.41L142.19 114.02L142.89 109.62L143.50 105.21L144.23 100.81L145.58 96.57L147.80 92.71L150.77 89.40L154.38 86.79L158.49 85.11Z"/>
+    </g>
+    <path id="bouche-neutre" class="variante" fill="none" stroke="#06263F" stroke-width="7.5" stroke-linecap="round" d="M114.06 165.39 Q128.38 165.67 141.55 160.06"/>
+    <path id="bouche-sourire" class="variante" fill="none" stroke="#06263F" stroke-width="7.5" stroke-linecap="round" d="M112.23 174.91 Q130.38 179.75 145.68 168.85"/>
+    <path id="bouche-ouverte" class="variante" fill="#06263F" d="M85.97 173.98 Q108.29 205.94 135.27 182.30 Q108.29 187.94 85.97 173.98 Z"/>
+    <path id="bouche-reflexion" class="variante" fill="none" stroke="#06263F" stroke-width="7.5" stroke-linecap="round" d="M110.33 171.24 Q132.23 177.64 149.38 162.57"/>
+    </g>
+  </g>
+      </g>
+    </g>
+  </g>
+</svg>

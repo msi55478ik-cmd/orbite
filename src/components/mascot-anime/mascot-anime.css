@@ -1,0 +1,529 @@
+.mascot-anime {
+  display: inline-block;
+  position: relative;
+  line-height: 0;
+  aspect-ratio: 258.541 / 306.541;
+}
+
+.mascot-anime-inner {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- Orbite dressing: planet ring (Jules) and moon orbits (the seven others) ---- */
+.orbite-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.orbite-back {
+  z-index: 0;
+}
+
+.mascot-anime-inner {
+  z-index: 1;
+}
+
+.orbite-front {
+  z-index: 2;
+}
+
+.orbite-spin {
+  transform-origin: 0 0;
+  animation: orbite-spin 11s linear infinite;
+}
+
+@keyframes orbite-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbite-system {
+  transform-origin: 114px 128px;
+}
+
+.orbite-ring {
+  opacity: 0.92;
+}
+
+.orbite-orbit {
+  opacity: 0.55;
+}
+
+.orbite-star {
+  opacity: 0.35;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.orbite-star-1 {
+  animation: orbite-twinkle 3.4s ease-in-out infinite;
+}
+
+.orbite-star-2 {
+  animation: orbite-twinkle 4.6s ease-in-out 1.2s infinite;
+}
+
+.orbite-star-3 {
+  animation: orbite-twinkle 5.2s ease-in-out 2s infinite;
+}
+
+@keyframes orbite-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.1);
+  }
+}
+
+/* think: the satellite races and pulses */
+.mascot-anime.etat-think .orbite-spin {
+  animation-duration: 2.4s;
+}
+
+.mascot-anime.etat-think .orbite-moon {
+  animation: orbite-moon-pulse 0.9s ease-in-out infinite;
+}
+
+@keyframes orbite-moon-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* celebrate: star bursts around the planet */
+.mascot-anime.etat-celebrate .orbite-spin {
+  animation-duration: 4s;
+}
+
+.mascot-anime.etat-celebrate .orbite-star {
+  opacity: 1;
+  animation: orbite-star-burst 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.4) infinite alternate;
+}
+
+.mascot-anime.etat-celebrate .orbite-star-2 {
+  animation-delay: 0.15s;
+}
+
+.mascot-anime.etat-celebrate .orbite-star-3 {
+  animation-delay: 0.3s;
+}
+
+@keyframes orbite-star-burst {
+  from {
+    transform: scale(0.6) rotate(0deg);
+  }
+  to {
+    transform: scale(1.5) rotate(24deg);
+  }
+}
+
+/* sleep: the whole system tilts and drifts, the moon parks dim */
+.mascot-anime.etat-sleep .orbite-system {
+  transform: rotate(-11deg);
+}
+
+.mascot-anime.etat-sleep .orbite-spin {
+  animation-duration: 28s;
+}
+
+.mascot-anime.etat-sleep .orbite-moon {
+  opacity: 0.45;
+}
+
+.mascot-anime.etat-sleep .orbite-star {
+  animation: none;
+  opacity: 0.15;
+}
+
+/* tap: a small orbital hop, the ring wobbles */
+.mascot-anime.etat-tap .orbite-system {
+  animation: orbite-hop 0.65s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+@keyframes orbite-hop {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  35% {
+    transform: translateY(-9px) rotate(-4deg);
+  }
+  70% {
+    transform: translateY(2px) rotate(3deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* alert: the ring wobbles for attention */
+.mascot-anime.etat-alert .orbite-spin {
+  animation-duration: 5s;
+}
+
+.mascot-anime.etat-alert .orbite-system {
+  animation: orbite-wobble 1.3s ease-in-out infinite;
+}
+
+@keyframes orbite-wobble {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-3.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbite-spin,
+  .orbite-star,
+  .orbite-moon,
+  .mascot-anime.etat-tap .orbite-system,
+  .mascot-anime.etat-alert .orbite-system {
+    animation: none;
+  }
+
+  .orbite-spin {
+    transform: rotate(38deg);
+  }
+}
+
+.mascot-anime svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mascot-anime-button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mascot-anime-button:focus-visible {
+  outline: 2px solid var(--color-focus, #0b6dd3);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.mascot-anime .variante {
+  opacity: 0;
+}
+
+.mascot-anime .mascotte {
+  transform-origin: 0 0;
+}
+
+.mascot-anime .ombre {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mascot-anime.etat-idle .mascotte {
+  animation: ma-respiration 3s ease-in-out infinite;
+}
+
+.mascot-anime.etat-idle [data-part="yeux-ouverts"] {
+  opacity: 1;
+  animation: ma-clignement-ouverts 3s linear infinite;
+}
+
+.mascot-anime.etat-idle [data-part="yeux-fermes"] {
+  animation: ma-clignement-fermes 3s linear infinite;
+}
+
+.mascot-anime.etat-idle [data-part="bouche-neutre"] {
+  opacity: 1;
+}
+
+@keyframes ma-respiration {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(0.995, 1.02);
+  }
+}
+
+@keyframes ma-clignement-ouverts {
+  0%,
+  89% {
+    opacity: 1;
+  }
+  90%,
+  94% {
+    opacity: 0;
+  }
+  95%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ma-clignement-fermes {
+  0%,
+  89% {
+    opacity: 0;
+  }
+  90%,
+  94% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.mascot-anime.etat-tap .mascotte {
+  animation: ma-rebond 0.6s ease-in-out 1;
+}
+
+.mascot-anime.etat-tap .ombre {
+  animation: ma-ombre-rebond 0.6s ease-in-out 1;
+}
+
+.mascot-anime.etat-tap [data-part="yeux-joyeux"],
+.mascot-anime.etat-tap [data-part="bouche-sourire"] {
+  opacity: 1;
+}
+
+@keyframes ma-rebond {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  17% {
+    transform: translateY(0) scale(1.1, 0.82);
+  }
+  39% {
+    transform: translateY(-14px) scale(0.94, 1.12);
+  }
+  61% {
+    transform: translateY(0) scale(1.02, 0.97);
+  }
+  83% {
+    transform: translateY(-3px) scale(1, 1.02);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes ma-ombre-rebond {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.16;
+  }
+  17% {
+    transform: scaleX(1.08);
+  }
+  39% {
+    transform: scaleX(0.85);
+    opacity: 0.11;
+  }
+}
+
+.mascot-anime.etat-celebrate .mascotte {
+  animation: ma-saut 1s ease-in-out infinite;
+}
+
+.mascot-anime.etat-celebrate .ombre {
+  animation: ma-ombre-saut 1s ease-in-out infinite;
+}
+
+.mascot-anime.etat-celebrate [data-part="yeux-joyeux"] {
+  opacity: 1;
+}
+
+.mascot-anime.etat-celebrate [data-part="bouche-sourire"] {
+  animation: ma-sourire-ouverte 1s linear infinite;
+}
+
+.mascot-anime.etat-celebrate [data-part="bouche-ouverte"] {
+  animation: ma-ouverte-sourire 1s linear infinite;
+}
+
+@keyframes ma-saut {
+  0% {
+    transform: translateY(0) scale(1, 1) rotate(0deg);
+  }
+  17% {
+    transform: translateY(0) scale(1.08, 0.85);
+  }
+  37% {
+    transform: translateY(-34px) scale(0.96, 1.06) rotate(-2.9deg);
+  }
+  57% {
+    transform: translateY(0) scale(1.06, 0.9);
+  }
+  73% {
+    transform: translateY(-17px) scale(1, 1.02) rotate(2.3deg);
+  }
+  90%,
+  100% {
+    transform: translateY(0) scale(1, 1) rotate(0deg);
+  }
+}
+
+@keyframes ma-ombre-saut {
+  0%,
+  57%,
+  90%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.16;
+  }
+  37% {
+    transform: scaleX(0.68);
+    opacity: 0.09;
+  }
+  73% {
+    transform: scaleX(0.8);
+    opacity: 0.12;
+  }
+}
+
+@keyframes ma-sourire-ouverte {
+  0%,
+  26% {
+    opacity: 1;
+  }
+  27%,
+  50% {
+    opacity: 0;
+  }
+  51%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ma-ouverte-sourire {
+  0%,
+  26% {
+    opacity: 0;
+  }
+  27%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.mascot-anime.etat-think .mascotte {
+  animation: ma-balancement 4s ease-in-out infinite;
+}
+
+.mascot-anime.etat-think [data-part="yeux-ouverts"] {
+  opacity: 1;
+  animation: ma-clignement-ouverts 4s linear infinite;
+}
+
+.mascot-anime.etat-think [data-part="yeux-fermes"] {
+  animation: ma-clignement-fermes 4s linear infinite;
+}
+
+.mascot-anime.etat-think [data-part="bouche-reflexion"] {
+  opacity: 1;
+}
+
+@keyframes ma-balancement {
+  0%,
+  100% {
+    transform: rotate(-2.3deg) scale(1, 1);
+  }
+  33% {
+    transform: rotate(2.9deg);
+  }
+  50% {
+    transform: scale(1, 1.012);
+  }
+  67% {
+    transform: rotate(-1.1deg);
+  }
+}
+
+/* Alerte douce : l'agent attend la personne — regard franc, petit hochement, jamais d'agitation. */
+.mascot-anime.etat-alert .mascotte {
+  animation: ma-alerte 2.6s ease-in-out infinite;
+}
+
+.mascot-anime.etat-alert [data-part="yeux-ouverts"] {
+  opacity: 1;
+}
+
+.mascot-anime.etat-alert [data-part="bouche-ouverte"] {
+  opacity: 1;
+}
+
+@keyframes ma-alerte {
+  0%,
+  100% {
+    transform: rotate(-1.6deg) translateY(0);
+  }
+  50% {
+    transform: rotate(1.6deg) translateY(-1.5%);
+  }
+}
+
+.mascot-anime.etat-sleep .mascotte {
+  animation: ma-respiration-lente 5s ease-in-out infinite;
+}
+
+.mascot-anime.etat-sleep [data-part="yeux-fermes"],
+.mascot-anime.etat-sleep [data-part="bouche-neutre"] {
+  opacity: 1;
+}
+
+@keyframes ma-respiration-lente {
+  0%,
+  100% {
+    transform: rotate(0.7deg) scale(1, 1);
+  }
+  50% {
+    transform: rotate(-0.5deg) scale(0.997, 1.016);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-anime .mascotte,
+  .mascot-anime .ombre,
+  .mascot-anime .variante {
+    animation: none !important;
+  }
+
+  .mascot-anime.etat-idle [data-part="yeux-ouverts"],
+  .mascot-anime.etat-idle [data-part="bouche-neutre"],
+  .mascot-anime.etat-tap [data-part="yeux-joyeux"],
+  .mascot-anime.etat-tap [data-part="bouche-sourire"],
+  .mascot-anime.etat-celebrate [data-part="yeux-joyeux"],
+  .mascot-anime.etat-celebrate [data-part="bouche-sourire"],
+  .mascot-anime.etat-think [data-part="yeux-ouverts"],
+  .mascot-anime.etat-think [data-part="bouche-reflexion"],
+  .mascot-anime.etat-sleep [data-part="yeux-fermes"],
+  .mascot-anime.etat-sleep [data-part="bouche-neutre"] {
+    opacity: 1 !important;
+  }
+}
